@@ -1,0 +1,18 @@
+{
+  "name": "sandbox-spike",
+  "private": true,
+  "description": "Spike for #228: QuickJS (WASM) vs SES compartments against the determinism vectors. Not for merge.",
+  "type": "module",
+  "scripts": {
+    "dump": "cd .. && node --experimental-vm-modules node_modules/jest-cli/bin/jest.js --rootDir . spike/dump.test.ts",
+    "vectors": "node run-vectors.mjs quickjs && node run-vectors.mjs ses",
+    "escapes": "node run-escapes.mjs quickjs; node run-escapes.mjs ses",
+    "bench": "node bench.mjs host && node bench.mjs quickjs && node bench.mjs ses",
+    "lockdown": "node engine-lockdown.cjs; node engine-lockdown.cjs lockdown moderate; node engine-lockdown.cjs lockdown severe",
+    "limits": "node oomtime.mjs && node ses-worker.mjs"
+  },
+  "dependencies": {
+    "quickjs-emscripten": "0.32.0",
+    "ses": "2.3.1"
+  }
+}
