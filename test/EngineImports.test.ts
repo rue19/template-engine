@@ -17,8 +17,15 @@ import { getRuntimeDeclarationNames, removeEngineImports } from '../src/EngineIm
 describe('removeEngineImports', () => {
     it('lists the names declared by SmartLegalContract.ts', () => {
         const names = getRuntimeDeclarationNames();
-        for (const name of ['TemplateLogic', 'TriggerResponse', 'InitResponse', 'EngineResponse', 'IState', 'IRequest', 'IResponse', 'IEvent', 'TemplateData', 'RuntimeState']) {
+        for (const name of ['TemplateLogic', 'TriggerResponse', 'InitResponse', 'EngineResponse', 'IState', 'IRequest', 'IResponse', 'IEvent', 'TemplateData']) {
             expect(names).toContain(name);
+        }
+    });
+
+    it('leaves out the runtime bounds, which the package root does not export', () => {
+        const names = getRuntimeDeclarationNames();
+        for (const name of ['RuntimeState', 'RuntimeRequest', 'RuntimeResponse', 'RuntimeEvent']) {
+            expect(names).not.toContain(name);
         }
     });
 

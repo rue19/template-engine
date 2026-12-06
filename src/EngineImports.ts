@@ -22,14 +22,18 @@ export const ENGINE_MODULE = '@accordproject/template-engine';
 /**
  * The names declared by src/slc/SmartLegalContract.ts. The compilation context
  * declares each of them locally (bound to the template's model), so these are the
- * names template logic may import from the engine package.
+ * names template logic may import from the engine package. The runtime bounds
+ * block (RuntimeState and the rest) is left out: the package root does not export
+ * those names, so an import of them would fail in an editor.
  * @returns {Set<string>} the declared names
  */
 export function getRuntimeDeclarationNames(): Set<string> {
     const names = new Set<string>();
+    const source = SMART_LEGAL_CONTRACT_SOURCE
+        .replace(/^\/\/ @runtime-bounds-start$[\s\S]*?^\/\/ @runtime-bounds-end$/m, '');
     const pattern = /^export\s+(?:declare\s+)?(?:abstract\s+)?(?:class|interface|type)\s+(\w+)/gm;
     let match: RegExpExecArray | null;
-    while ((match = pattern.exec(SMART_LEGAL_CONTRACT_SOURCE)) !== null) {
+    while ((match = pattern.exec(source)) !== null) {
         names.add(match[1]);
     }
     return names;
